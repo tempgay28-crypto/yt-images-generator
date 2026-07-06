@@ -5,7 +5,7 @@
         "scene_id": 1,
         "start_time": "00:00:00.000",
         "end_time": "00:00:05.000",
-        "image_file": "001_00006_.png",
+        "image_file": "images/001.png",
         "narration": "Imagine waking up tomorrow and realizing you've wasted ten years of your life."
     },
     {
@@ -14,7 +14,7 @@
         "scene_id": 2,
         "start_time": "00:00:05.000",
         "end_time": "00:00:08.000",
-        "image_file": "002_00001_.png",
+        "image_file": "images/002.png",
         "narration": "Most people think failure is losing."
     },
     {
@@ -23,7 +23,7 @@
         "scene_id": 3,
         "start_time": "00:00:08.000",
         "end_time": "00:00:10.000",
-        "image_file": "003_00001_.png",
+        "image_file": "images/003.png",
         "narration": "They're wrong."
     },
     {
@@ -32,7 +32,7 @@
         "scene_id": 4,
         "start_time": "00:00:10.000",
         "end_time": "00:00:13.000",
-        "image_file": "004_00001_.png",
+        "image_file": "images/004.png",
         "narration": "Failure is never trying."
     }
 ]

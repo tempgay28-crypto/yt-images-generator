@@ -94,8 +94,33 @@ class ImageGenerator:
                 prompt,
                 filename_prefix
             )
+            
+            source = (
+                Path(COMFY_OUTPUT)
+                / project.name
+                / filename
+            )
 
-            scene["image_file"] = filename
+            destination_folder = (
+                project
+                / "images"
+            )
+
+            destination_folder.mkdir(
+                exist_ok=True
+            )
+
+            destination = (
+                destination_folder
+                / f"{scene['scene_id']:03d}.png"
+            )
+
+            shutil.copy2(
+                source,
+                destination
+            )
+
+            scene["image_file"] = f"images/{scene['scene_id']:03d}.png"
 
             print(f"Saved image: {filename}")
 
