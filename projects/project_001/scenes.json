@@ -1,0 +1,38 @@
+[
+    {
+        "duration": 5.0,
+        "image_description": "A young person (mid-30s) lies in bed, eyes open wide, staring blankly at a water-stained ceiling. Their expression conveys deep regret and dawning realization. Sunlight barely filters through dusty window blinds, illuminating dust motes in the still air of a somber, unkempt room. A digital alarm clock on a nightstand shows an early morning hour.",
+        "scene_id": 1,
+        "start_time": "00:00:00.000",
+        "end_time": "00:00:05.000",
+        "image_file": "001_00006_.png",
+        "narration": "Imagine waking up tomorrow and realizing you've wasted ten years of your life."
+    },
+    {
+        "duration": 3.0,
+        "image_description": "A close-up on a broken trophy, its gold plating chipped and base cracked, lying on a dusty shelf next to a stack of old, forgotten yearbooks. The scene evokes a past victory now reduced to a symbol of past defeat or irrelevance.",
+        "scene_id": 2,
+        "start_time": "00:00:05.000",
+        "end_time": "00:00:08.000",
+        "image_file": "002_00001_.png",
+        "narration": "Most people think failure is losing."
+    },
+    {
+        "duration": 2.0,
+        "image_description": "A vibrant, healthy seed pushes its way through cracked dry earth, breaking the surface, symbolizing resilience and the start of growth despite harsh conditions. Focus on the raw energy of new life emerging.",
+        "scene_id": 3,
+        "start_time": "00:00:08.000",
+        "end_time": "00:00:10.000",
+        "image_file": "003_00001_.png",
+        "narration": "They're wrong."
+    },
+    {
+        "duration": 3.0,
+        "image_description": "A pristine, unused sketchbook lies open on a clean wooden desk, surrounded by new, unsharpened pencils and a clean eraser. The pages are blank, untouched, with no marks or attempts visible, conveying the idea of potential completely unfulfilled due to inaction. A single dust motes floats gently above the blank page.",
+        "scene_id": 4,
+        "start_time": "00:00:10.000",
+        "end_time": "00:00:13.000",
+        "image_file": "004_00001_.png",
+        "narration": "Failure is never trying."
+    }
+]

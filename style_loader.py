@@ -1,15 +1,11 @@
 from pathlib import Path
-from config import STYLE_NAME
 
 
 class StyleLoader:
 
-    def __init__(self):
+    def load(self, style_name):
 
-        self.style_path = Path("styles") / f"{STYLE_NAME}.txt"
+        style_path = Path("styles") / f"{style_name}.txt"
 
-    def load(self):
-
-        return self.style_path.read_text(
-            encoding="utf-8"
-        ).strip()
+        with open(style_path, "r", encoding="utf-8") as f:
+            return f.read().strip()

@@ -49,7 +49,8 @@ from comfy_api import ComfyAPI
 api = ComfyAPI()
 
 filename = api.generate(
-    "A happy orange cat wearing sunglasses"
+    prompt="A happy orange cat",
+    filename_prefix="project_001/001"
 )
 
 print()

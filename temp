@@ -1,8 +1,5 @@
-from style_loader import StyleLoader
+from image_generator import ImageGenerator
 
-loader = StyleLoader()
+generator = ImageGenerator()
 
-print("=" * 50)
-print("Loaded Style:")
-print("=" * 50)
-print(loader.load())
+print("Success")
