@@ -1,37 +1,5 @@
-# from llm import LLM
-
-
-# def main():
-
-#     print("=" * 50)
-#     print("YouTube AI Image Generator")
-#     print("=" * 50)
-
-#     llm = LLM()
-
-#     while True:
-
-#         prompt = input("\nYou: ")
-
-#         if prompt.lower() == "exit":
-#             print("Goodbye!")
-#             break
-
-#         print("\nThinking...\n")
-
-#         response = llm.generate(prompt)
-
-#         print("AI:")
-#         print(response)
-
-
-# if __name__ == "__main__":
-#     main()
-
-
 from scene_planner import ScenePlanner
-
-planner = ScenePlanner()
+from project_manager import ProjectManager
 
 script = """
 Imagine waking up tomorrow and realizing
@@ -44,6 +12,26 @@ They're wrong.
 Failure is never trying.
 """
 
+planner = ScenePlanner()
+
+project = ProjectManager()
+
+print("Planning scenes...")
+
 scenes = planner.plan(script)
 
-print(scenes)
+print(f"{len(scenes)} scenes found.")
+
+project_folder = project.create_project()
+
+project.save_script(project_folder, script)
+
+scenes = project.add_timestamps(scenes)
+
+project.save_scenes(project_folder, scenes)
+
+print()
+
+print("Project created successfully!")
+
+print(project_folder)

@@ -9,6 +9,8 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 # Gemini Model
 MODEL_NAME = "gemini-2.5-flash"
+STYLE_NAME = "vector"
+COMFY_OUTPUT = r"D:\Comfy-Desktop\ComfyUI-Shared\output"
 
 # Check if API key exists
 if not GEMINI_API_KEY:

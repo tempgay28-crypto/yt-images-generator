@@ -1,0 +1,107 @@
+{
+  "3": {
+    "inputs": {
+      "seed": 168284440615236,
+      "steps": 24,
+      "cfg": 5.5,
+      "sampler_name": "euler",
+      "scheduler": "karras",
+      "denoise": 1,
+      "model": [
+        "4",
+        0
+      ],
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "latent_image": [
+        "5",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "4": {
+    "inputs": {
+      "ckpt_name": "leosamsHelloworldXL_helloworldXL70.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Load Checkpoint"
+    }
+  },
+  "5": {
+    "inputs": {
+      "width": 1280,
+      "height": 720,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Empty Latent Image"
+    }
+  },
+  "6": {
+    "inputs": {
+      "text": "minimalist flat vector illustration, educational explainer style, clean 2D illustration, thick black outlines, simple geometric shapes, muted earthy color palette, olive green, beige, mustard yellow, warm brown, soft paper texture, hand-crafted look, minimal shading, subtle grain, clean composition, centered subject, white parchment background, modern infographic illustration, consistent character design, friendly cartoon proportions, high quality, professional editorial illustration",
+      "clip": [
+        "4",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "7": {
+    "inputs": {
+      "text": "photorealistic, realistic, 3d render, CGI, octane render, blender, unreal engine, anime, manga, comic book, watercolor, oil painting, digital painting, sketch, pencil drawing, messy lines, highly detailed, hyper detailed, excessive textures, glossy, shiny, vibrant neon colors, dramatic lighting, cinematic depth of field, blur, noise, artifacts, watermark, logo, signature, text, low quality, deformed, extra fingers, bad anatomy",
+      "clip": [
+        "4",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "8": {
+    "inputs": {
+      "samples": [
+        "3",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "9": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "images": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  }
+}

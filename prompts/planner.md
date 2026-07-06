@@ -13,7 +13,7 @@ For every scene you must decide:
 - Where a new image is needed.
 - How long that image should stay on screen.
 - What the image should contain.
-- A high-quality SDXL prompt.
+- A concise image description.
 
 ---
 
@@ -31,7 +31,6 @@ For every scene you must decide:
 - duration
 - text
 - image_description
-- sdxl_prompt
 
 5. Duration must be in seconds.
 
@@ -39,6 +38,20 @@ For every scene you must decide:
 
 7. SDXL prompts should be photorealistic, cinematic and detailed.
 
+8. Do NOT mention:
+
+- camera
+- lens
+- cinematic
+- masterpiece
+- 8k
+- ultra detailed
+- lighting
+- photorealistic
+- render
+
+    Only describe what should appear in the image.
+    
 ---
 
 SCRIPT

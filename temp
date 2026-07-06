@@ -1,0 +1,8 @@
+from style_loader import StyleLoader
+
+loader = StyleLoader()
+
+print("=" * 50)
+print("Loaded Style:")
+print("=" * 50)
+print(loader.load())
