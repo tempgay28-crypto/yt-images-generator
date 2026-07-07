@@ -1,37 +1,88 @@
-from scene_planner import ScenePlanner
-from project_manager import ProjectManager
+# from project_manager import ProjectManager
+# from scene_planner import ScenePlanner
+# from image_generator import ImageGenerator
+# from config import INPUT_SCRIPT
 
-script = """
-Imagine waking up tomorrow and realizing
-you've wasted ten years of your life.
+# def main():
 
-Most people think failure is losing.
+#     print("=" * 60)
+#     print("YouTube AI Image Generator")
+#     print("=" * 60)
 
-They're wrong.
+#     # --------------------------------------------------
+#     # Initialize Modules
+#     # --------------------------------------------------
 
-Failure is never trying.
-"""
+#     manager = ProjectManager()
+#     planner = ScenePlanner()
+#     generator = ImageGenerator()
 
-planner = ScenePlanner()
+#     # --------------------------------------------------
+#     # Create Project
+#     # --------------------------------------------------
 
-project = ProjectManager()
+#     print("\n[1/4] Creating Project...")
 
-print("Planning scenes...")
+#     project = manager.create_project()
 
-scenes = planner.plan(script)
+#     print(f"✓ Project: {project.name}")
 
-print(f"{len(scenes)} scenes found.")
+#     # --------------------------------------------------
+#     # Read Input Script
+#     # --------------------------------------------------
 
-project_folder = project.create_project()
+#     print("\n[2/4] Reading Script...")
 
-project.save_script(project_folder, script)
+#     with open("input/script.txt", "r", encoding="utf-8") as f:
+#         script = f.read()
 
-scenes = project.add_timestamps(scenes)
+#     manager.save_script(project, script)
 
-project.save_scenes(project_folder, scenes)
+#     print("✓ Script saved")
 
-print()
+#     # --------------------------------------------------
+#     # Scene Planning
+#     # --------------------------------------------------
 
-print("Project created successfully!")
+#     print("\n[3/4] Planning Scenes...")
 
-print(project_folder)
+#     scenes = planner.plan(script)
+
+#     scenes = manager.add_timestamps(scenes)
+
+#     manager.save_scenes(project, scenes)
+
+#     print(f"✓ {len(scenes)} scenes planned")
+
+#     # --------------------------------------------------
+#     # Image Generation
+#     # --------------------------------------------------
+
+#     print("\n[4/4] Generating Images...")
+
+#     generator.generate_project(project)
+
+#     # --------------------------------------------------
+#     # Finish
+#     # --------------------------------------------------
+
+#     print("\n" + "=" * 60)
+#     print("✓ PROJECT COMPLETED")
+#     print("=" * 60)
+
+
+# if __name__ == "__main__":
+#     main()
+
+from pipeline import Pipeline
+
+
+def main():
+
+    pipeline = Pipeline()
+
+    pipeline.run()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,56 @@
+[
+    {
+        "duration": 3,
+        "image_description": "A tranquil bedroom at night, soft moonlight filtering through curtains. A person is peacefully sleeping in a warm bed, their silhouette visible. Above their head, ethereal, glowing question marks float gently, surrounded by wisps of soft, dreamlike mist. The atmosphere is serene and contemplative.",
+        "scene_id": 1,
+        "start_time": "00:00:00.000",
+        "end_time": "00:00:03.000",
+        "image_file": "images/001.png",
+        "narration": "Have you ever wondered why we dream every night?"
+    },
+    {
+        "duration": 9,
+        "image_description": "A detailed, stylized view of a transparent human head in profile, showing intricate, glowing neural pathways inside the brain. Abstract representations of colorful emotional swirls, fading photographic memories, and geometric puzzle pieces are subtly integrated and moving along these pathways, indicating complex internal activity. The background is a soft, dark gradient.",
+        "scene_id": 2,
+        "start_time": "00:00:03.000",
+        "end_time": "00:00:12.000",
+        "image_file": "images/002.png",
+        "narration": "Scientists believe dreams help our brains process emotions, organize memories, and even solve problems. While you're asleep, your brain stays surprisingly active, creating stories from your thoughts, experiences, and imagination."
+    },
+    {
+        "duration": 5,
+        "image_description": "A person's abstract silhouette standing confidently on a stage under a spotlight, addressing an unseen audience. Around them, faint, transparent images of positive outcomes and successful scenarios (e.g., a hand shaking another, a diploma) are subtly appearing, suggesting preparation and success. The setting is dreamlike and slightly blurred at the edges.",
+        "scene_id": 3,
+        "start_time": "00:00:12.000",
+        "end_time": "00:00:17.000",
+        "image_file": "images/003.png",
+        "narration": "Some researchers think dreams are like a mental rehearsal, helping you prepare for real-life situations."
+    },
+    {
+        "duration": 4,
+        "image_description": "A highly organized, intricate library or archive, filled with glowing data packets and abstract memories neatly arranged on shelves. A stylized brain structure is subtly integrated into the architecture, acting as a diligent librarian, sorting new information into designated sections. The scene conveys systematic order.",
+        "scene_id": 4,
+        "start_time": "00:00:17.000",
+        "end_time": "00:00:21.000",
+        "image_file": "images/004.png",
+        "narration": "Others believe they're simply your brain sorting through information from the day."
+    },
+    {
+        "duration": 6,
+        "image_description": "A vast, swirling cosmic expanse filled with nebulae and distant stars. At the center, a complex, glowing symbol representing the human brain is depicted, surrounded by an aura of profound mystery and wonder. Subtle, unanswerable questions (represented by abstract glyphs) drift around it, highlighting the unknown.",
+        "scene_id": 5,
+        "start_time": "00:00:21.000",
+        "end_time": "00:00:27.000",
+        "image_file": "images/005.png",
+        "narration": "The truth is, no one fully understands why we dream—and that's what makes dreams so fascinating."
+    },
+    {
+        "duration": 6,
+        "image_description": "A vibrant, engaging visual representing a YouTube comment section, overlayed on a background of swirling, abstract, and colorful dream patterns. A prominent, eye-catching 'SUBSCRIBE' button and a bell icon are clearly visible, inviting interaction. The overall mood is exciting and interactive.",
+        "scene_id": 6,
+        "start_time": "00:00:27.000",
+        "end_time": "00:00:33.000",
+        "image_file": "images/006.png",
+        "narration": "So, what's the weirdest dream you've ever had? Share it in the comments, and don't forget to subscribe for more amazing facts!"
+    }
+]

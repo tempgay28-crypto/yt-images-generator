@@ -179,59 +179,221 @@
 
 #             time.sleep(0.5)
 #############################################################################################
+# import copy
+# import json
+# import random
+# import time
+# import urllib.request
+# from pathlib import Path
+
+# from config import COMFY_OUTPUT
+
+
+# class ComfyAPI:
+
+#     def __init__(self):
+
+#         # ComfyUI Server
+#         self.server = "http://127.0.0.1:8188"
+
+#         # Load workflow only once
+#         workflow_path = Path("workflows/sdxl_api.json")
+
+#         with open(workflow_path, "r", encoding="utf-8") as f:
+#             self.workflow = json.load(f)
+
+#         print("✓ Comfy workflow loaded.")
+
+#     # -------------------------------------------------------------
+
+#     def generate(self, prompt, filename_prefix):
+
+#         """
+#         Generates one image and returns the filename.
+#         """
+
+#         workflow = copy.deepcopy(self.workflow)
+
+#         # Random seed every generation
+#         workflow["3"]["inputs"]["seed"] = random.randint(
+#             0,
+#             2**32
+#         )
+
+#         # Positive prompt
+#         workflow["6"]["inputs"]["text"] = prompt
+
+#         # Output filename
+#         workflow["9"]["inputs"]["filename_prefix"] = filename_prefix
+
+#         # Count files BEFORE generation
+#         before_count = self.count_images(filename_prefix)
+
+#         print(f"Images before: {before_count}")
+
+#         # Send workflow
+#         payload = json.dumps({
+#             "prompt": workflow
+#         }).encode("utf-8")
+
+#         request = urllib.request.Request(
+#             self.server + "/prompt",
+#             data=payload,
+#             headers={
+#                 "Content-Type": "application/json"
+#             }
+#         )
+
+#         response = urllib.request.urlopen(request)
+
+#         result = json.loads(
+#             response.read()
+#         )
+
+#         print("Prompt queued.")
+
+#         print(result)
+
+#         # Wait until a new image appears
+#         filename = self.wait_for_new_image(
+#             filename_prefix,
+#             before_count
+#         )
+
+#         return filename
+
+#     # -------------------------------------------------------------
+
+#     def count_images(self, filename_prefix):
+
+#         """
+#         Counts images having the same filename prefix.
+#         """
+
+#         project_name = filename_prefix.split("/")[0]
+#         image_prefix = filename_prefix.split("/")[1]
+
+#         folder = (
+#             Path(COMFY_OUTPUT)
+#             / project_name
+#         )
+
+#         folder.mkdir(
+#             parents=True,
+#             exist_ok=True
+#         )
+
+#         files = list(
+#             folder.glob(f"{image_prefix}*.png")
+#         )
+
+#         return len(files)
+
+#     # -------------------------------------------------------------
+
+#     def wait_for_new_image(
+#         self,
+#         filename_prefix,
+#         before_count
+#     ):
+
+#         """
+#         Wait until image count increases.
+#         """
+
+#         project_name = filename_prefix.split("/")[0]
+#         image_prefix = filename_prefix.split("/")[1]
+
+#         folder = (
+#             Path(COMFY_OUTPUT)
+#             / project_name
+#         )
+
+#         print("Waiting for image...")
+
+#         while True:
+
+#             files = sorted(
+#                 folder.glob(f"{image_prefix}*.png"),
+#                 key=lambda f: f.stat().st_mtime
+#             )
+
+#             if len(files) > before_count:
+
+#                 newest = files[-1]
+
+#                 print(f"✓ Image created: {newest.name}")
+
+#                 return newest.name
+
+#             time.sleep(0.5)
+##############################################################################################
 import copy
 import json
 import random
 import time
 import urllib.request
-from pathlib import Path
 
-from config import COMFY_OUTPUT
+from pathlib import Path
+from PIL import Image
+
+from config import (
+    COMFY_URL,
+    WORKFLOW_FILE,
+    COMFY_OUTPUT,
+    CHECKPOINT,
+    IMAGE_WIDTH,
+    IMAGE_HEIGHT,
+    STEPS,
+    CFG,
+    SAMPLER,
+    SCHEDULER,
+    MAX_RETRIES
+)
 
 
 class ComfyAPI:
 
     def __init__(self):
 
-        # ComfyUI Server
-        self.server = "http://127.0.0.1:8188"
+        self.server = COMFY_URL
 
-        # Load workflow only once
-        workflow_path = Path("workflows/sdxl_api.json")
-
-        with open(workflow_path, "r", encoding="utf-8") as f:
+        with open(WORKFLOW_FILE, "r", encoding="utf-8") as f:
             self.workflow = json.load(f)
 
         print("✓ Comfy workflow loaded.")
 
-    # -------------------------------------------------------------
+    # ---------------------------------------------------------
 
-    def generate(self, prompt, filename_prefix):
-
-        """
-        Generates one image and returns the filename.
-        """
+    def prepare_workflow(self, prompt, filename_prefix):
 
         workflow = copy.deepcopy(self.workflow)
 
-        # Random seed every generation
         workflow["3"]["inputs"]["seed"] = random.randint(
             0,
             2**32
         )
 
-        # Positive prompt
+        workflow["3"]["inputs"]["steps"] = STEPS
+        workflow["3"]["inputs"]["cfg"] = CFG
+        workflow["3"]["inputs"]["sampler_name"] = SAMPLER
+        workflow["3"]["inputs"]["scheduler"] = SCHEDULER
+
+        workflow["4"]["inputs"]["ckpt_name"] = CHECKPOINT
+
+        workflow["5"]["inputs"]["width"] = IMAGE_WIDTH
+        workflow["5"]["inputs"]["height"] = IMAGE_HEIGHT
+
         workflow["6"]["inputs"]["text"] = prompt
 
-        # Output filename
         workflow["9"]["inputs"]["filename_prefix"] = filename_prefix
 
-        # Count files BEFORE generation
-        before_count = self.count_images(filename_prefix)
+        return workflow
 
-        print(f"Images before: {before_count}")
+    # ---------------------------------------------------------
 
-        # Send workflow
+    def queue_prompt(self, workflow):
+
         payload = json.dumps({
             "prompt": workflow
         }).encode("utf-8")
@@ -250,46 +412,29 @@ class ComfyAPI:
             response.read()
         )
 
-        print("Prompt queued.")
+        print("✓ Prompt queued")
 
-        print(result)
+        return result
 
-        # Wait until a new image appears
-        filename = self.wait_for_new_image(
-            filename_prefix,
-            before_count
-        )
-
-        return filename
-
-    # -------------------------------------------------------------
+    # ---------------------------------------------------------
 
     def count_images(self, filename_prefix):
 
-        """
-        Counts images having the same filename prefix.
-        """
+        project = filename_prefix.split("/")[0]
+        prefix = filename_prefix.split("/")[1]
 
-        project_name = filename_prefix.split("/")[0]
-        image_prefix = filename_prefix.split("/")[1]
-
-        folder = (
-            Path(COMFY_OUTPUT)
-            / project_name
-        )
+        folder = Path(COMFY_OUTPUT) / project
 
         folder.mkdir(
             parents=True,
             exist_ok=True
         )
 
-        files = list(
-            folder.glob(f"{image_prefix}*.png")
+        return len(
+            list(folder.glob(f"{prefix}*.png"))
         )
 
-        return len(files)
-
-    # -------------------------------------------------------------
+    # ---------------------------------------------------------
 
     def wait_for_new_image(
         self,
@@ -297,24 +442,17 @@ class ComfyAPI:
         before_count
     ):
 
-        """
-        Wait until image count increases.
-        """
+        project = filename_prefix.split("/")[0]
+        prefix = filename_prefix.split("/")[1]
 
-        project_name = filename_prefix.split("/")[0]
-        image_prefix = filename_prefix.split("/")[1]
-
-        folder = (
-            Path(COMFY_OUTPUT)
-            / project_name
-        )
+        folder = Path(COMFY_OUTPUT) / project
 
         print("Waiting for image...")
 
         while True:
 
             files = sorted(
-                folder.glob(f"{image_prefix}*.png"),
+                folder.glob(f"{prefix}*.png"),
                 key=lambda f: f.stat().st_mtime
             )
 
@@ -322,8 +460,61 @@ class ComfyAPI:
 
                 newest = files[-1]
 
-                print(f"✓ Image created: {newest.name}")
-
-                return newest.name
+                return newest
 
             time.sleep(0.5)
+
+    # ---------------------------------------------------------
+
+    def validate_image(self, image_path):
+
+        try:
+
+            with Image.open(image_path) as img:
+                img.verify()
+
+            return True
+
+        except Exception:
+
+            return False
+
+    # ---------------------------------------------------------
+
+    def generate(
+        self,
+        prompt,
+        filename_prefix
+    ):
+
+        for attempt in range(1, MAX_RETRIES + 1):
+
+            print(f"\nAttempt {attempt}/{MAX_RETRIES}")
+
+            workflow = self.prepare_workflow(
+                prompt,
+                filename_prefix
+            )
+
+            before = self.count_images(
+                filename_prefix
+            )
+
+            self.queue_prompt(workflow)
+
+            image = self.wait_for_new_image(
+                filename_prefix,
+                before
+            )
+
+            if self.validate_image(image):
+
+                print(f"✓ Image OK: {image.name}")
+
+                return image.name
+
+            print("❌ Invalid image. Retrying...")
+
+        raise RuntimeError(
+            "Failed to generate a valid image."
+        )

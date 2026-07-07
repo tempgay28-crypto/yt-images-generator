@@ -1,0 +1,65 @@
+[
+    {
+        "duration": 3.0,
+        "image_description": "A close-up of a person's contemplative face, slightly blurred, overlaid with ethereal, glowing question marks and subtle, swirling dream-like patterns. The background is a soft gradient of deep blues and purples, suggesting twilight.",
+        "scene_id": 1,
+        "start_time": "00:00:00.000",
+        "end_time": "00:00:03.000",
+        "image_file": "images/001.png",
+        "narration": "Have you ever wondered why we dream every night?"
+    },
+    {
+        "duration": 7.0,
+        "image_description": "A stylized human brain glowing with soft, internal energy. Surrounding it are abstract symbols representing processing: a heart for emotions, a stack of books for memories, and a lightbulb for problem-solving. The symbols are subtly interconnected with faint neural pathways.",
+        "scene_id": 2,
+        "start_time": "00:00:03.000",
+        "end_time": "00:00:10.000",
+        "image_file": "images/002.png",
+        "narration": "Scientists believe dreams help our brains process emotions, organize memories, and even solve problems."
+    },
+    {
+        "duration": 7.0,
+        "image_description": "A person peacefully sleeping in a bed, their form indistinct. Above their head, a vibrant, flowing collage of surreal imagery emerges: abstract shapes, fleeting faces, fragments of landscapes, and whimsical creatures, all blending together like a continuous story.",
+        "scene_id": 3,
+        "start_time": "00:00:10.000",
+        "end_time": "00:00:17.000",
+        "image_file": "images/003.png",
+        "narration": "While you're asleep, your brain stays surprisingly active, creating stories from your thoughts, experiences, and imagination."
+    },
+    {
+        "duration": 6.0,
+        "image_description": "A person, seen from a distance, standing on a stage that resembles a dreamscape. They are performing an action, like giving a speech or practicing a skill, with an audience of indistinct, shadowy figures. The atmosphere is calm and focused.",
+        "scene_id": 4,
+        "start_time": "00:00:17.000",
+        "end_time": "00:00:23.000",
+        "image_file": "images/004.png",
+        "narration": "Some researchers think dreams are like a mental rehearsal, helping you prepare for real-life situations."
+    },
+    {
+        "duration": 5.0,
+        "image_description": "An intricate, abstract visualization of neural networks. Bits of data, represented as glowing particles or small icons (like a calendar, a clock, a speech bubble), flow along the pathways, appearing to be sorted and filed into different sections of the network.",
+        "scene_id": 5,
+        "start_time": "00:00:23.000",
+        "end_time": "00:00:28.000",
+        "image_file": "images/005.png",
+        "narration": "Others believe they're simply your brain sorting through information from the day."
+    },
+    {
+        "duration": 6.0,
+        "image_description": "A wide shot of a vast, mysterious cosmic nebula in deep space, subtly resembling a human eye. Within the nebula, swirling gas and stardust form complex, beautiful patterns, evoking a sense of wonder and the unknown.",
+        "scene_id": 6,
+        "start_time": "00:00:28.000",
+        "end_time": "00:00:34.000",
+        "image_file": "images/006.png",
+        "narration": "The truth is, no one fully understands why we dream—and that's what makes dreams so fascinating."
+    },
+    {
+        "duration": 8.0,
+        "image_description": "A split screen or layered image. On one side, a stylized comment box icon with a prompt 'Share your weirdest dream!' On the other, a bright, inviting 'Subscribe' button with a bell icon, surrounded by abstract symbols representing interesting facts and discoveries.",
+        "scene_id": 7,
+        "start_time": "00:00:34.000",
+        "end_time": "00:00:42.000",
+        "image_file": "images/007.png",
+        "narration": "So, what's the weirdest dream you've ever had? Share it in the comments, and don't forget to subscribe for more amazing facts!"
+    }
+]

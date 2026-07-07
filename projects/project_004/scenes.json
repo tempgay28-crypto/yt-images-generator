@@ -1,0 +1,137 @@
+[
+    {
+        "duration": 10,
+        "image_description": "An individual with a laptop, smiling, working effortlessly on a luxurious beachfront villa balcony. Sun-drenched scene, a refreshing drink on a table nearby, gentle ocean breeze visible. The atmosphere is calm and aspirational.",
+        "scene_id": 1,
+        "start_time": "00:00:00.000",
+        "end_time": "00:00:10.000",
+        "image_file": "images/001.png",
+        "narration": "Freelancing looks like the dream life. Work from anywhere. Be your own boss. Earn unlimited money."
+    },
+    {
+        "duration": 5,
+        "image_description": "A person in a home office with soft, low ambient illumination. Surrounded by a stack of organized, but numerous, papers and empty coffee mugs. Their expression is tired but focused and resolute.",
+        "scene_id": 2,
+        "start_time": "00:00:10.000",
+        "end_time": "00:00:15.000",
+        "image_file": "images/002.png",
+        "narration": "But here's the reality that social media rarely shows."
+    },
+    {
+        "duration": 10,
+        "image_description": "A split image. On the left, a person joyfully working with a laptop in a lush, green park. On the right, the same person is at a somewhat messy desk, staring at an empty email inbox on a screen, their face showing subtle concern.",
+        "scene_id": 3,
+        "start_time": "00:00:15.000",
+        "end_time": "00:00:25.000",
+        "image_file": "images/003.png",
+        "narration": "Many people think freelancing means freedom. And yes, it can. But before that freedom comes uncertainty."
+    },
+    {
+        "duration": 10,
+        "image_description": "A person amidst a towering pile of digital devices, physical documents, and notebooks. Their hands are busy, eyes moving across multiple active screens, a sense of being overwhelmed by tasks but still managing.",
+        "scene_id": 4,
+        "start_time": "00:00:25.000",
+        "end_time": "00:00:35.000",
+        "image_file": "images/004.png",
+        "narration": "When you're a freelancer, there are no guaranteed paychecks. Some months you'll have more work than you can handle."
+    },
+    {
+        "duration": 8,
+        "image_description": "A clean, quiet desk with a single laptop. The screen shows a notification indicating 'no new emails' or 'no upcoming appointments.' The room is still, with soft shadows, conveying a sense of emptiness.",
+        "scene_id": 5,
+        "start_time": "00:00:35.000",
+        "end_time": "00:00:43.000",
+        "image_file": "images/005.png",
+        "narration": "Other months, you might struggle to find even one client."
+    },
+    {
+        "duration": 15,
+        "image_description": "A dynamic montage of hands rapidly typing on a keyboard, then gesturing during a video conference, then meticulously reviewing contracts, then reading a textbook, all overlapping to show intense multi-tasking.",
+        "scene_id": 6,
+        "start_time": "00:00:43.000",
+        "end_time": "00:00:58.000",
+        "image_file": "images/006.png",
+        "narration": "You're not just doing the work. You're also finding clients, replying to emails, sending proposals, handling revisions, managing payments, and constantly learning new skills."
+    },
+    {
+        "duration": 7,
+        "image_description": "A single individual at their workspace, with three distinct, subtle symbolic overlays appearing above them: a small worker's hard hat, a tiny sharp business suit, and a miniature megaphone icon, symbolizing their diverse roles.",
+        "scene_id": 7,
+        "start_time": "00:00:58.000",
+        "end_time": "00:01:05.000",
+        "image_file": "images/007.png",
+        "narration": "You're the employee, the manager, and the marketing team—all at once."
+    },
+    {
+        "duration": 5,
+        "image_description": "A ceramic piggy bank, visibly cracked, with only a few coins spilling out onto a wooden table. In the background, a computer monitor displays a complex, detailed financial spreadsheet.",
+        "scene_id": 8,
+        "start_time": "00:01:05.000",
+        "end_time": "00:01:10.000",
+        "image_file": "images/008.png",
+        "narration": "Another myth is that freelancing is easy money. It's not."
+    },
+    {
+        "duration": 10,
+        "image_description": "A visual timeline showing a person practicing a specific skill (e.g., digital drawing, coding on a terminal, writing in a notebook) in various settings, with calendar dates subtly advancing. The final frame shows a small, impressive portfolio of their work.",
+        "scene_id": 9,
+        "start_time": "00:01:10.000",
+        "end_time": "00:01:20.000",
+        "image_file": "images/009.png",
+        "narration": "Building trust takes time. Most successful freelancers spent months—or even years—improving their skills and building a portfolio before earning a stable income."
+    },
+    {
+        "duration": 10,
+        "image_description": "A person seated at their desk, focused on their work, a determined expression on their face. Outside a window in the background, a dull, overcast sky or light rain is visible, symbolizing slower periods, yet the person continues their diligent work.",
+        "scene_id": 10,
+        "start_time": "00:01:20.000",
+        "end_time": "00:01:30.000",
+        "image_file": "images/010.png",
+        "narration": "The biggest challenge isn't talent. It's consistency. Showing up every day, even when projects are slow, is what separates successful freelancers from everyone else."
+    },
+    {
+        "duration": 3,
+        "image_description": "A person with a thoughtful, reflective expression, looking directly forward. A slight tilt of the head suggests deep contemplation or posing a significant question.",
+        "scene_id": 11,
+        "start_time": "00:01:30.000",
+        "end_time": "00:01:33.000",
+        "image_file": "images/011.png",
+        "narration": "So, is freelancing worth it?"
+    },
+    {
+        "duration": 8,
+        "image_description": "A clean, well-organized desk setup with a business plan document, financial charts on a screen, and a person with a focused, serious demeanor. In the blurred background, a fleeting, ephemeral image of quick cash or a simple 'money sign' appears briefly, then vanishes.",
+        "scene_id": 12,
+        "start_time": "00:01:33.000",
+        "end_time": "00:01:41.000",
+        "image_file": "images/012.png",
+        "narration": "Yes—but only if you're ready to treat it like a real business, not a shortcut to easy money."
+    },
+    {
+        "duration": 10,
+        "image_description": "An individual working happily from a scenic outdoor location with a majestic mountain view. Their laptop screen displays complex work, and an open textbook lies beside them, hinting at ongoing study and effort behind the apparent freedom.",
+        "scene_id": 13,
+        "start_time": "00:01:41.000",
+        "end_time": "00:01:51.000",
+        "image_file": "images/013.png",
+        "narration": "The freedom is real. But it's earned through discipline, patience, and continuous learning."
+    },
+    {
+        "duration": 5,
+        "image_description": "A person standing tall and confident on a high-rise balcony, overlooking a vibrant, sprawling city skyline. Their posture conveys a sense of accomplishment, growth, and optimism for the future.",
+        "scene_id": 14,
+        "start_time": "00:01:51.000",
+        "end_time": "00:01:56.000",
+        "image_file": "images/014.png",
+        "narration": "If you're willing to put in the work, freelancing can change your life."
+    },
+    {
+        "duration": 4,
+        "image_description": "Close-up of hands meticulously crafting a detailed digital design or code on a tablet screen. Subtle golden coins or currency symbols are visually forming and cascading around the hands and the creative work, symbolizing the reward of developed skill.",
+        "scene_id": 15,
+        "start_time": "00:01:56.000",
+        "end_time": "00:02:00.000",
+        "image_file": "images/015.png",
+        "narration": "Remember: Don't chase quick money. Build valuable skills, and the money will follow."
+    }
+]
