@@ -704,12 +704,12 @@ class ComfyAPI:
         try:
 
             with Image.open(image_path) as img:
-                img.verify()
+                img.load()
 
             return True
 
-        except Exception:
-
+        except Exception as e:
+            print(f"Validation failed: {e}")
             return False
 
     # ---------------------------------------------------------
@@ -746,7 +746,7 @@ class ComfyAPI:
                 filename_prefix,
                 before,
             )
-
+            time.sleep(1)
             if self.validate_image(image):
 
                 print(
