@@ -1,232 +1,225 @@
-# YouTube AI Image Generator - Project Roadmap
+# YouTube AI Image Generator
 
-## Goal
+An AI-powered pipeline that converts a faceless YouTube script into a fully structured project containing timed scenes and AI-generated illustrations using Gemini + ComfyUI (SDXL).
 
-Input: - Faceless YouTube script - Selected LLM - SDXL workflow in
-ComfyUI
+---
 
-Output: - `scenes.json` - Generated images - Image timestamps
+# Features
 
-------------------------------------------------------------------------
+- AI scene planning using Google Gemini
+- Automatic scene segmentation
+- Scene duration estimation
+- Automatic timestamp generation
+- Detailed image descriptions
+- SDXL prompt generation
+- ComfyUI integration
+- Batch image generation
+- Automatic project creation
+- Browser-based interface (Gradio)
+- Dynamic style loading
+- Dynamic checkpoint loading
+- Configurable image generation settings
+- Automatic image validation and retry
 
-# Overall Workflow
+---
 
-``` text
+# Workflow
+
+```
 Script
-   │
-   ▼
-LLM (Scene Planner)
-   │
-   ▼
-Scenes + Duration + Prompt
-   │
-   ▼
-Python calculates timestamps
-   │
-   ▼
-Save scenes.json
-   │
-   ▼
-Generate images through ComfyUI (SDXL)
-   │
-   ▼
-Save images
+    │
+    ▼
+Gemini
+(Scene Planning)
+    │
+    ▼
+Scene JSON
+(Duration + Narration + Image Description)
+    │
+    ▼
+Timestamp Generator
+    │
+    ▼
+scenes.json
+    │
+    ▼
+Prompt Builder
+    │
+    ▼
+ComfyUI (SDXL)
+    │
+    ▼
+Generated Images
+    │
+    ▼
+Project Folder
 ```
 
-------------------------------------------------------------------------
+---
 
-# Folder Structure
+# Example Project Structure
 
-``` text
-youtube-ai/
-
-main.py
-config.py
-llm.py
-scene_planner.py
-image_generator.py
-comfy_api.py
-
-prompts/
-    planner.md
-
-workflows/
-    sdxl.json
-
-projects/
-requirements.txt
 ```
-
-------------------------------------------------------------------------
-
-# Development Phases
-
-## Phase 1 - Project Setup ✅
-
-### Objective
-
-Create the project structure.
-
-Tasks - Create folders - Virtual environment - Install dependencies -
-Configure Git - Verify project runs
-
-Deliverable - Empty but working project
-
-------------------------------------------------------------------------
-
-## Phase 2 - LLM Connection ✅
-
-### Objective
-
-Connect to the chosen LLM.
-
-Tasks - Store API keys - Send prompt - Receive response - Test LLM
-
-Deliverable - `llm.py` working
-
-------------------------------------------------------------------------
-
-## Phase 3 - Scene Planner
-
-### Objective
-
-Convert the script into structured scenes.
-
-Input
-
-``` text
-YouTube Script
-```
-
-Output
-
-``` json
-[
-  {
-    "scene":1,
-    "duration":6,
-    "text":"...",
-    "image_description":"...",
-    "sdxl_prompt":"..."
-  }
-]
-```
-
-Tasks - Create planner prompt - Call LLM - Parse JSON - Save
-`scenes.json`
-
-Deliverable - Scene planning works
-
-------------------------------------------------------------------------
-
-## Phase 4 - Timestamp Generator
-
-### Objective
-
-Generate timestamps from durations.
-
-Example
-
-``` text
-Scene 1
-Duration: 6
-
-Start 00:00
-End   00:06
-```
-
-Tasks - Read durations - Calculate timestamps - Update `scenes.json`
-
-Deliverable - Every scene has timestamps
-
-------------------------------------------------------------------------
-
-## Phase 5 - ComfyUI Connection
-
-### Objective
-
-Generate one image.
-
-Tasks - Load SDXL workflow - Replace prompt - Send workflow - Receive
-image
-
-Deliverable - One generated image
-
-------------------------------------------------------------------------
-
-## Phase 6 - Batch Image Generation
-
-### Objective
-
-Generate every scene automatically.
-
-Loop
-
-``` text
-For each scene
-
-↓
-
-Generate image
-
-↓
-
-Save image
-
-↓
-
-Next scene
-```
-
-Deliverable - All images generated
-
-------------------------------------------------------------------------
-
-## Phase 7 - Project Output
-
-Project folder
-
-``` text
 projects/
 
 project_001/
 
-script.txt
-
-scenes.json
-
-images/
-
-001.png
-
-002.png
-
-003.png
+│── script.txt
+│── scenes.json
+│
+└── images/
+    ├── 001.png
+    ├── 002.png
+    ├── 003.png
+    └── ...
 ```
 
-Example scene
+---
 
-``` json
-{
-  "scene":1,
-  "start":"00:00",
-  "end":"00:06",
-  "duration":6,
-  "text":"...",
-  "image_description":"...",
-  "sdxl_prompt":"...",
-  "image":"001.png"
-}
+# Technologies
+
+- Python
+- Google Gemini
+- ComfyUI
+- SDXL
+- Gradio
+- Pillow
+
+---
+
+# Current Status
+
+## Completed
+
+- Foundation
+- LLM Integration
+- Scene Planning
+- Timestamp Generator
+- Prompt Engine
+- Image Generation
+- ComfyUI API
+- Batch Image Generation
+- Browser UI
+
+Current Version
+
+```
+v0.1
 ```
 
-------------------------------------------------------------------------
+---
 
-# Final MVP
+# Installation
 
-Input - Script - LLM selection
+Clone the repository
 
-Output - Structured scenes - Timestamps - SDXL prompts - Generated
-images
+```bash
+git clone <repo-url>
+cd youtube-ai
+```
 
-No video editing, voice generation, or motion graphics are included in
-the MVP.
+Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it
+
+Windows
+
+```bash
+.venv\Scripts\activate
+```
+
+Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a `.env`
+
+```
+GEMINI_API_KEY=YOUR_KEY
+```
+
+Run
+
+```bash
+python app.py
+```
+
+---
+
+# Current Features
+
+✔ Create projects automatically
+
+✔ Save original script
+
+✔ Generate scenes.json
+
+✔ Calculate timestamps
+
+✔ Generate prompts
+
+✔ Generate SDXL images
+
+✔ Automatic retries
+
+✔ Browser UI
+
+✔ Select Gemini model
+
+✔ Select illustration style
+
+✔ Select checkpoint
+
+✔ Configure
+
+- Width
+- Height
+- Steps
+- CFG
+- Sampler
+- Scheduler
+
+without editing code.
+
+---
+
+# Roadmap
+
+## Phase 8
+
+- Live progress bar
+- Live logs
+- ETA
+- Cancel generation
+
+## Phase 9
+
+- Scene editor
+- Prompt editor
+- Regenerate one scene
+
+## Phase 10
+
+- Project browser
+- Open previous projects
+- Re-render selected scenes
+
+## Future
+
+- FLUX support
+- LoRA support
+- Video generation
+- Subtitle generation
+- Voice generation
+
+---
+
+# License
+
+MIT License

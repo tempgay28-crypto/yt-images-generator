@@ -1,0 +1,29 @@
+[
+    {
+        "duration": 5.0,
+        "image_description": "A close-up of a person's hands holding a clear glass of fresh water, subtle condensation visible on the glass. The background shows a soft-focus bedroom window with gentle morning sun streaming through, illuminating dust motes. A calm, inviting atmosphere prevails.",
+        "scene_id": 1,
+        "start_time": "00:00:00.000",
+        "end_time": "00:00:05.000",
+        "image_file": "images/001.png",
+        "narration": "Have you ever wondered why so many people start their day with a glass of water?"
+    },
+    {
+        "duration": 5.0,
+        "image_description": "A serene, quiet bedroom scene. A person is deeply asleep under a soft duvet, only the top of their head and a relaxed shoulder are visible. A bedside clock displays early morning hours. The room feels still and slightly muted, conveying the long period of rest without refreshment.",
+        "scene_id": 2,
+        "start_time": "00:00:05.000",
+        "end_time": "00:00:10.000",
+        "image_file": "images/002.png",
+        "narration": "After 7 to 8 hours of sleep, your body becomes slightly dehydrated."
+    },
+    {
+        "duration": 6.0,
+        "image_description": "A vibrant morning scene. A person is sitting up in bed, stretching their arms gently towards the ceiling, a bright, alert expression on their face. A full glass of water with ice is prominent on the bedside table, reflecting warm sunlight. The room is now filled with bright, energizing light, symbolizing rejuvenation.",
+        "scene_id": 3,
+        "start_time": "00:00:10.000",
+        "end_time": "00:00:16.000",
+        "image_file": "images/003.png",
+        "narration": "Drinking water first thing in the morning helps wake up your body and brain."
+    }
+]
