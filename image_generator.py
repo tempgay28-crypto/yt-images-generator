@@ -137,6 +137,135 @@
 #         print("✓ Project Finished")
 #         print("=" * 80)
 
+##############################################################################################
+
+# import json
+# import shutil
+# from pathlib import Path
+
+# from comfy_api import ComfyAPI
+# from style_loader import StyleLoader
+
+# from config import (
+#     DEFAULT_STYLE,
+#     COMFY_OUTPUT
+# )
+
+
+# class ImageGenerator:
+
+#     def __init__(self):
+
+#         self.comfy = ComfyAPI()
+#         self.style_loader = StyleLoader()
+
+#     # --------------------------------------------------
+
+#     def load_scenes(self, project):
+
+#         scenes_path = project / "scenes.json"
+
+#         with open(scenes_path, "r", encoding="utf-8") as f:
+#             return json.load(f)
+
+#     # --------------------------------------------------
+
+#     def save_scenes(self, project, scenes):
+
+#         scenes_path = project / "scenes.json"
+
+#         with open(scenes_path, "w", encoding="utf-8") as f:
+#             json.dump(
+#                 scenes,
+#                 f,
+#                 indent=4,
+#                 ensure_ascii=False
+#             )
+
+#     # --------------------------------------------------
+
+#     def build_prompt(self, scene):
+
+#         style = self.style_loader.load(DEFAULT_STYLE)
+
+#         return (
+#             style
+#             + ", "
+#             + scene["image_description"]
+#         )
+
+#     # --------------------------------------------------
+
+#     def save_image(self, project, scene, generated_filename):
+
+#         source = (
+#             Path(COMFY_OUTPUT)
+#             / project.name
+#             / generated_filename
+#         )
+
+#         destination_folder = project / "images"
+#         destination_folder.mkdir(exist_ok=True)
+
+#         destination = (
+#             destination_folder
+#             / f"{scene['scene_id']:03d}.png"
+#         )
+
+#         shutil.copy2(
+#             source,
+#             destination
+#         )
+
+#         scene["image_file"] = (
+#             f"images/{scene['scene_id']:03d}.png"
+#         )
+
+#         print(f"✓ Saved {destination.name}")
+
+#     # --------------------------------------------------
+
+#     def generate_project(self, project):
+
+#         scenes = self.load_scenes(project)
+
+#         print(f"\nLoaded {len(scenes)} scenes")
+
+#         total = len(scenes)
+
+#         for index, scene in enumerate(scenes):
+
+#             print("\n" + "=" * 70)
+#             print(
+#                 f"Generating Scene {index + 1}/{total}"
+#             )
+#             print("=" * 70)
+
+#             prompt = self.build_prompt(scene)
+
+#             filename_prefix = (
+#                 f"{project.name}/{scene['scene_id']:03d}"
+#             )
+
+#             generated_filename = self.comfy.generate(
+#                 prompt,
+#                 filename_prefix
+#             )
+
+#             self.save_image(
+#                 project,
+#                 scene,
+#                 generated_filename
+#             )
+
+#         self.save_scenes(
+#             project,
+#             scenes
+#         )
+
+#         print("\n" + "=" * 70)
+#         print("✓ All images generated successfully.")
+#         print("=" * 70)
 
 import json
 import shutil
@@ -145,10 +274,7 @@ from pathlib import Path
 from comfy_api import ComfyAPI
 from style_loader import StyleLoader
 
-from config import (
-    DEFAULT_STYLE,
-    COMFY_OUTPUT
-)
+from config import COMFY_OUTPUT
 
 
 class ImageGenerator:
@@ -174,28 +300,36 @@ class ImageGenerator:
         scenes_path = project / "scenes.json"
 
         with open(scenes_path, "w", encoding="utf-8") as f:
+
             json.dump(
                 scenes,
                 f,
                 indent=4,
-                ensure_ascii=False
+                ensure_ascii=False,
             )
 
     # --------------------------------------------------
 
-    def build_prompt(self, scene):
+    def build_prompt(self, scene, settings):
 
-        style = self.style_loader.load(DEFAULT_STYLE)
+        style_prompt = self.style_loader.load(
+            settings.style
+        )
 
         return (
-            style
+            style_prompt
             + ", "
             + scene["image_description"]
         )
 
     # --------------------------------------------------
 
-    def save_image(self, project, scene, generated_filename):
+    def save_image(
+        self,
+        project,
+        scene,
+        generated_filename,
+    ):
 
         source = (
             Path(COMFY_OUTPUT)
@@ -203,8 +337,14 @@ class ImageGenerator:
             / generated_filename
         )
 
-        destination_folder = project / "images"
-        destination_folder.mkdir(exist_ok=True)
+        destination_folder = (
+            project
+            / "images"
+        )
+
+        destination_folder.mkdir(
+            exist_ok=True
+        )
 
         destination = (
             destination_folder
@@ -213,7 +353,7 @@ class ImageGenerator:
 
         shutil.copy2(
             source,
-            destination
+            destination,
         )
 
         scene["image_file"] = (
@@ -224,7 +364,11 @@ class ImageGenerator:
 
     # --------------------------------------------------
 
-    def generate_project(self, project):
+    def generate_project(
+        self,
+        project,
+        settings,
+    ):
 
         scenes = self.load_scenes(project)
 
@@ -240,26 +384,30 @@ class ImageGenerator:
             )
             print("=" * 70)
 
-            prompt = self.build_prompt(scene)
+            prompt = self.build_prompt(
+                scene,
+                settings,
+            )
 
             filename_prefix = (
                 f"{project.name}/{scene['scene_id']:03d}"
             )
 
             generated_filename = self.comfy.generate(
-                prompt,
-                filename_prefix
+                prompt=prompt,
+                filename_prefix=filename_prefix,
+                settings=settings,
             )
 
             self.save_image(
                 project,
                 scene,
-                generated_filename
+                generated_filename,
             )
 
         self.save_scenes(
             project,
-            scenes
+            scenes,
         )
 
         print("\n" + "=" * 70)

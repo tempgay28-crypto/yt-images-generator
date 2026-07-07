@@ -1,0 +1,20 @@
+[
+    {
+        "duration": 3.0,
+        "image_description": "A detailed spherical Earth, predominantly blue with swirling white clouds and recognizable green continents, in orbit around a large, intensely bright and glowing yellow-orange Sun. The Earth is shown with a distinct axial tilt. The background is deep black space dotted with numerous pinprick stars of varying brightness.",
+        "scene_id": 1,
+        "start_time": "00:00:00.000",
+        "end_time": "00:00:03.000",
+        "image_file": "images/001.png",
+        "narration": "The Earth revolves around the Sun."
+    },
+    {
+        "duration": 3.0,
+        "image_description": "A visual representation of Earth's orbital path around the Sun, illustrating the planet's axial tilt in relation to the Sun's position. Integrated around the Earth are small, vivid vignettes depicting four distinct seasonal landscapes: a sunny beach scene (summer), a forest with golden and red leaves (autumn), a snow-covered mountain (winter), and a field of blooming flowers (spring). The overall impression is one of harmonious cosmic mechanics linked to terrestrial change.",
+        "scene_id": 2,
+        "start_time": "00:00:03.000",
+        "end_time": "00:00:06.000",
+        "image_file": "images/002.png",
+        "narration": "That's why we have seasons."
+    }
+]

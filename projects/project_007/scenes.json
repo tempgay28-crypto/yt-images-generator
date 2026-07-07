@@ -1,0 +1,29 @@
+[
+    {
+        "duration": 5,
+        "image_description": "A bright, serene morning scene. Multiple panels or vignettes show diverse individuals in their homes: one person sips from a tall glass of water near a sunlit kitchen window, another holds a glass while stretching gently on a yoga mat, and a third prepares breakfast with a full glass of water beside them. The water glistens, conveying purity and freshness. The overall composition is clean and inviting.",
+        "scene_id": 1,
+        "start_time": "00:00:00.000",
+        "end_time": "00:00:05.000",
+        "image_file": null,
+        "narration": "Have you ever wondered why so many people start their day with a glass of water?"
+    },
+    {
+        "duration": 5,
+        "image_description": "A tranquil bedroom, bathed in soft, early morning sun peeking through curtains. A person is deeply asleep, still and peaceful, covered by a duvet. On a bedside table, a half-empty water glass sits next to a sleeping mask, subtly suggesting the passage of hours and a need for replenishment.",
+        "scene_id": 2,
+        "start_time": "00:00:05.000",
+        "end_time": "00:00:10.000",
+        "image_file": null,
+        "narration": "After 7 to 8 hours of sleep, your body becomes slightly dehydrated."
+    },
+    {
+        "duration": 5,
+        "image_description": "The same person from the previous scene, now sitting up in bed, eyes wide open and focused. They are taking a deliberate, refreshing sip from a full, clear glass of water. A subtle, bright glow emanates from around their head, symbolizing mental clarity and awakening. Their posture is upright and energized, radiating readiness for the day.",
+        "scene_id": 3,
+        "start_time": "00:00:10.000",
+        "end_time": "00:00:15.000",
+        "image_file": null,
+        "narration": "Drinking water first thing in the morning helps wake up your body and brain."
+    }
+]

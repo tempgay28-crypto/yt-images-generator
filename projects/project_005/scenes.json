@@ -1,0 +1,20 @@
+[
+    {
+        "duration": 3.0,
+        "image_description": "A detailed depiction of the Earth, a blue marble with swirling white clouds, orbiting majestically around a brilliant, glowing Sun. The vastness of space is visible with scattered stars. A clear orbital path is subtly indicated around the stellar body.",
+        "scene_id": 1,
+        "start_time": "00:00:00.000",
+        "end_time": "00:00:03.000",
+        "image_file": null,
+        "narration": "The Earth revolves around the Sun."
+    },
+    {
+        "duration": 3.0,
+        "image_description": "The Earth is shown with a distinct axial tilt, one hemisphere prominently receiving direct sunlight, representing summer. The opposite hemisphere is less illuminated, showing winter conditions. A subtle visual indicator of the Earth's orbit around the sun reinforces the changing tilt relative to the sun's position.",
+        "scene_id": 2,
+        "start_time": "00:00:03.000",
+        "end_time": "00:00:06.000",
+        "image_file": null,
+        "narration": "That's why we have seasons."
+    }
+]
